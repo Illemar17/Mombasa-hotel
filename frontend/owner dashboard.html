@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Owner Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+
+    <header>
+
+    <h1>Owner Dashboard</h1>
+
+    <button onclick="logout()">
+
+        Logout
+
+    </button>
+
+</header>
+
+
+
+
+<section class="dashboard">
+
+
+    <div id="stats" class="stats-container"></div>
+
+
+
+
+
+    <h2>Welcome Hotel Owner</h2>
+
+    <p>
+        Manage your hotels from here.
+    </p>
+
+    
+
+    <button onclick="window.location.href='add hotel.html'">
+
+        Add New Hotel
+
+    </button>
+
+
+    
+
+<button onclick="window.location.href='view bookings.html'">
+
+    View Booking Requests
+
+</button>
+
+<button onclick="window.location.href='my hotels.html'">
+
+    My Hotels
+
+</button>
+
+
+</section>
+
+
+<script>
+
+const ownerEmail =
+
+localStorage.getItem(
+    "ownerEmail"
+);
+
+if(!ownerEmail){
+
+    alert(
+        "Please login first"
+    );
+
+    window.location.href =
+    "owner signin.html";
+
+}
+Promise.all([
+
+    fetch("http://localhost:3000/hotels")
+    .then(response => response.json()),
+
+    fetch("http://localhost:3000/bookings")
+    .then(response => response.json())
+
+])
+
+.then(([hotels, bookings]) => {
+
+    const myHotels = hotels.filter(
+
+        hotel =>
+
+        hotel.owneremail === ownerEmail
+
+    );
+
+    const hotelIds = myHotels.map(
+
+        hotel => hotel.id
+
+    );
+
+    const myBookings = bookings.filter(
+
+        booking =>
+
+        hotelIds.includes(
+            booking.hotel_id
+        )
+
+    );
+
+    const pending = myBookings.filter(
+
+        booking =>
+
+        booking.status === "Pending"
+
+    ).length;
+
+    const accepted = myBookings.filter(
+
+        booking =>
+
+        booking.status === "Accepted"
+
+    ).length;
+
+    const rejected = myBookings.filter(
+
+        booking =>
+
+        booking.status === "Rejected"
+
+    ).length;
+
+    document.getElementById(
+    "stats"
+).innerHTML = `
+
+<div class="stat-card">
+
+    <h2>${myHotels.length}</h2>
+
+    <p>Total Hotels</p>
+
+</div>
+
+<div class="stat-card">
+
+    <h2>${pending}</h2>
+
+    <p>Pending</p>
+
+</div>
+
+<div class="stat-card">
+
+    <h2>${accepted}</h2>
+
+    <p>Accepted</p>
+
+</div>
+
+<div class="stat-card">
+
+    <h2>${rejected}</h2>
+
+    <p>Rejected</p>
+
+</div>
+
+`;
+
+});
+function logout(){
+
+    localStorage.removeItem(
+        "ownerEmail"
+    );
+
+    window.location.href =
+    "index.html";
+
+}
+
+</script>
+
+
+
+</body>
+</html>

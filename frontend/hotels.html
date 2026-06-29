@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Hotels</title>
+
+    <link rel="stylesheet"
+    href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    
+
+    <h1>Mombasa Luxury Hotels</h1>
+
+    <nav>
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="hotels.html">
+            Hotels
+        </a>
+
+        <a href="my bookings.html">
+            My Bookings
+        </a>
+
+        <a href="#" onclick="logout()">
+            Logout
+        </a>
+
+    </nav>
+
+
+
+
+
+
+
+</header>
+
+<section class="search-section">
+
+    <h2>Find Your Perfect Stay</h2>
+
+    <form>
+
+        <input
+        type="text"
+        id="searchLocation"
+        placeholder="HOTEL NAME/LOCATION">
+
+        <input type="date">
+
+        <input type="date">
+
+        <select>
+
+            <option>Guests</option>
+
+            <option>1 Guest</option>
+
+            <option>2 Guests</option>
+
+            <option>3 Guests</option>
+
+            <option>4 Guests</option>
+
+        </select>
+
+        <select id="sortHotels">
+
+    <option value="">Sort Hotels</option>
+
+    <option value="priceLow">
+        Price: Low → High
+    </option>
+
+    <option value="priceHigh">
+        Price: High → Low
+    </option>
+
+    <option value="available">
+        Available First
+    </option>
+
+</select>
+
+<br><br>
+
+        <button
+type="button"
+onclick="searchHotels()">
+
+    Search Hotels
+
+</button>
+
+<button
+type="button"
+onclick="showAllHotels()">
+
+    Show All
+
+</button>
+
+    </form>
+
+</section>
+
+<section>
+
+    <h2>Available Hotels</h2>
+
+    <div id="hotelContainer"></div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

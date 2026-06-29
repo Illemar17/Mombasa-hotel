@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Add Hotel</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Add New Hotel</h1>
+
+</header>
+
+<section class="page-content">
+
+    <form id="hotelForm">
+
+        <input
+        type="text"
+        id="name"
+        placeholder="Hotel Name"
+        required>
+
+        <br><br>
+
+        <input
+        type="text"
+        id="location"
+        placeholder="Location"
+        required>
+
+        <br><br>
+
+        <input
+        type="number"
+        id="rooms"
+        placeholder="Rooms"
+        required>
+
+        <br><br>
+
+        <input
+        type="number"
+        id="beds"
+        placeholder="Beds"
+        required>
+
+        <br><br>
+
+        <input
+        type="text"
+        id="tv"
+        placeholder="TV Available?"
+        required>
+
+        <br><br>
+
+        <input
+        type="text"
+        id="cooker"
+        placeholder="Cooker Available?"
+        required>
+
+        <br><br>
+
+        <input
+type="number"
+id="price"
+placeholder="Price Per Night"
+required>
+
+<br><br>
+
+<textarea
+id="description"
+placeholder="Hotel Description"
+required>
+</textarea>
+
+<br><br>
+
+<input
+type="text"
+id="phone"
+placeholder="Contact Phone"
+required>
+
+<br><br>
+
+<select id="availability">
+
+    <option value="Available">
+        Available
+    </option>
+
+    <option value="Booked">
+        Booked
+    </option>
+
+</select>
+
+<br><br>
+
+
+
+<input
+type="file"
+id="image"
+accept="image/*"
+required>
+
+<br><br>
+
+<label>
+Extra Images
+</label>
+
+<input
+type="file"
+id="images"
+accept="image/*"
+multiple>
+
+
+
+<br><br>
+
+
+        <button type="submit">
+
+            Add Hotel
+
+        </button>
+
+    </form>
+
+</section>
+
+<script src="add hotel.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Hotel Details</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <h1>Hotel Details</h1>
+
+    <div id="hotelDetails"></div>
+
+    <script>
+
+        const hotelId =
+            localStorage.getItem("hotelId");
+
+        fetch("http://localhost:3000/hotels")
+
+        .then(response => response.json())
+
+        .then(data => {
+
+            const hotel =
+                data.find(
+                    h => h.id == hotelId
+                );
+
+                const galleryImages =
+
+hotel.images
+
+? hotel.images.split(",")
+
+: [];
+let currentImage = 0;
+
+
+
+            document.getElementById(
+                "hotelDetails"
+            ).innerHTML = `
+
+            <div class="hotel-layout">
+
+<div class="hotel-gallery">
+
+<div class="main-image-container">
+    
+
+<img
+id="mainImage"
+src="http://localhost:3000/uploads/${hotel.image}"
+width="700">
+<button id="prevBtn">❮</button>
+
+<button id="nextBtn">❯</button>
+</div>
+
+
+
+<div class="gallery">
+
+    
+
+${galleryImages.map(image => `
+
+<img
+src="http://localhost:3000/uploads/${image}"
+onclick="changeImage('http://localhost:3000/uploads/${image}')">
+
+`).join("")}
+
+</div>
+
+</div>
+
+<div class="hotel-info">
+
+    
+
+
+
+<h2>${hotel.name}</h2>
+
+<h3>⭐⭐⭐⭐⭐ Luxury Stay</h3>
+
+<p>📍 ${hotel.location}</p>
+
+<p>💰 $${hotel.price}</p>
+
+<p>${hotel.description}</p>
+
+<p>
+
+    Status:
+
+    ${
+        hotel.availability === "Available"
+        ? "✅ Available"
+        : "❌ Unavailable"
+    }
+
+</p>
+
+
+<p>🛏 Rooms: ${hotel.rooms}</p>
+
+<p>🛌 Beds: ${hotel.beds}</p>
+
+<p>📺 TV: ${hotel.tv}</p>
+
+<p>🍳 Cooker: ${hotel.cooker}</p>
+
+
+
+${
+    hotel.availability === "Available"
+
+    ?
+
+    `<button onclick="bookHotel()">
+
+        Book Now
+
+    </button>`
+
+    :
+
+    `<button disabled>
+
+        Not Available
+
+    </button>`
+}
+
+
+
+
+    </div>
+
+</div>
+
+
+
+
+
+            `;
+
+
+            document.getElementById("nextBtn")
+.addEventListener("click", () => {
+
+    currentImage++;
+
+    if(currentImage >= galleryImages.length){
+
+        currentImage = 0;
+
+    }
+
+    document.getElementById(
+        "mainImage"
+    ).src =
+    "http://localhost:3000/uploads/" +
+    galleryImages[currentImage];
+
+});
+
+document.getElementById("prevBtn")
+.addEventListener("click", () => {
+
+    currentImage--;
+
+    if(currentImage < 0){
+
+        currentImage =
+        galleryImages.length - 1;
+
+    }
+
+    document.getElementById(
+        "mainImage"
+    ).src =
+    "http://localhost:3000/uploads/" +
+    galleryImages[currentImage];
+
+});
+
+
+
+
+        });
+
+
+        function bookHotel() {
+
+    localStorage.setItem(
+        "hotelId",
+        hotelId
+    );
+
+    window.location.href =
+        "booking.html";
+
+}
+function changeImage(imageSrc){
+
+    document.getElementById(
+        "mainImage"
+    ).src = imageSrc;
+
+}
+
+
+
+    </script>
+
+</body>
+
+</html>   
