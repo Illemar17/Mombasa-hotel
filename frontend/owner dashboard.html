@@ -89,10 +89,10 @@ if(!ownerEmail){
 }
 Promise.all([
 
-    fetch("http://localhost:3000/hotels")
+    fetch("https://mombasa-hotel-backend.onrender.com/hotels")
     .then(response => response.json()),
 
-    fetch("http://localhost:3000/bookings")
+    fetch("https://mombasa-hotel-backend.onrender.com/bookings")
     .then(response => response.json())
 
 ])

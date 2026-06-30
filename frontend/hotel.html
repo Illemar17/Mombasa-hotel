@@ -19,7 +19,7 @@
         const hotelId =
             localStorage.getItem("hotelId");
 
-        fetch("http://localhost:3000/hotels")
+        fetch("https://mombasa-hotel-backend.onrender.com/hotels")
 
         .then(response => response.json())
 
@@ -54,7 +54,7 @@ let currentImage = 0;
 
 <img
 id="mainImage"
-src="http://localhost:3000/uploads/${hotel.image}"
+src="https://mombasa-hotel-backend.onrender.com/uploads/${hotel.image}"
 width="700">
 <button id="prevBtn">❮</button>
 
@@ -70,8 +70,8 @@ width="700">
 ${galleryImages.map(image => `
 
 <img
-src="http://localhost:3000/uploads/${image}"
-onclick="changeImage('http://localhost:3000/uploads/${image}')">
+src="https://mombasa-hotel-backend.onrender.com/uploads/${image}"
+onclick="changeImage('https://mombasa-hotel-backend.onrender.com/uploads/${image}')">
 
 `).join("")}
 
@@ -166,7 +166,7 @@ ${
     document.getElementById(
         "mainImage"
     ).src =
-    "http://localhost:3000/uploads/" +
+    "https://mombasa-hotel-backend.onrender.com/uploads/" +
     galleryImages[currentImage];
 
 });
@@ -186,7 +186,7 @@ document.getElementById("prevBtn")
     document.getElementById(
         "mainImage"
     ).src =
-    "http://localhost:3000/uploads/" +
+    "https://mombasa-hotel-backend.onrender.com/uploads/" +
     galleryImages[currentImage];
 
 });

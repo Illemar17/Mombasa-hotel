@@ -6,7 +6,7 @@ localStorage.getItem(
 
 
 /*
-fetch("http://localhost:3000/bookings")
+fetch("https://mombasa-hotel-backend.onrender.com/bookings")
 
 .then(response => response.json())
 
@@ -92,10 +92,10 @@ fetch("http://localhost:3000/bookings")
 
 Promise.all([
 
-    fetch("http://localhost:3000/bookings")
+    fetch("https://mombasa-hotel-backend.onrender.com/bookings")
     .then(response => response.json()),
 
-    fetch("http://localhost:3000/hotels")
+    fetch("https://mombasa-hotel-backend.onrender.com/hotels")
     .then(response => response.json())
 
 ])
@@ -145,7 +145,7 @@ myBookings.forEach(booking => {
 <div class="hotel-card">
 
     <img
-    src="http://localhost:3000/uploads/${hotel.image}"
+    src="https://mombasa-hotel-backend.onrender.com/uploads/${hotel.image}"
     width="250">
 
     <h2>
@@ -286,7 +286,7 @@ async function acceptBooking(id) {
         const response =
         await fetch(
 
-            "http://localhost:3000/accept-booking/" + id,
+            "https://mombasa-hotel-backend.onrender.com/accept-booking/" + id,
 
             {
                 method: "PUT"
@@ -319,7 +319,7 @@ async function rejectBooking(id) {
         const response =
         await fetch(
 
-            "http://localhost:3000/reject-booking/" + id,
+            "https://mombasa-hotel-backend.onrender.com/reject-booking/" + id,
 
             {
                 method: "PUT"

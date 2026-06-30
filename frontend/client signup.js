@@ -25,7 +25,7 @@ document
 
         const response =
         await fetch(
-            "http://localhost:3000/client-signup",
+            "https://mombasa-hotel-backend.onrender.com/client-signup",
             {
 
                 method: "POST",

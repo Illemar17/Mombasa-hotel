@@ -12,7 +12,7 @@ document
         document.getElementById("password").value;
 
     fetch(
-        "http://localhost:3000/owner-login",
+        "https://mombasa-hotel-backend.onrender.com/owner-login",
         {
 
             method: "POST",

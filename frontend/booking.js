@@ -31,7 +31,7 @@ document
 
         const response =
         await fetch(
-            "http://localhost:3000/book-hotel",
+            "https://mombasa-hotel-backend.onrender.com/book-hotel",
             {
 
                 method: "POST",

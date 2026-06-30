@@ -17,7 +17,7 @@ document.getElementById("signupForm")
         document.getElementById("password").value;
 
     fetch(
-        "http://localhost:3000/owner-signup",
+        "https://mombasa-hotel-backend.onrender.com/owner-signup",
         {
 
             method: "POST",

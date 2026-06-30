@@ -20,7 +20,7 @@ if(!clientEmail){
 
 let hotelsData = [];
 
-fetch("http://localhost:3000/hotels")
+fetch("https://mombasa-hotel-backend.onrender.com/hotels")
 
 .then(response => response.json())
 
@@ -143,7 +143,7 @@ function displayHotels(hotels){
 <div class="hotel-card">
 
 <img
-src="http://localhost:3000/uploads/${hotel.image}"
+src="https://mombasa-hotel-backend.onrender.com/uploads/${hotel.image}"
 width="100%">
 
 <h2>${hotel.name}</h2>

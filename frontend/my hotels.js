@@ -19,7 +19,7 @@ if(!ownerEmail){
 
 
 
-fetch("http://localhost:3000/hotels")
+fetch("https://mombasa-hotel-backend.onrender.com/hotels")
 
 .then(response => response.json())
 
@@ -50,7 +50,7 @@ myHotels.forEach(hotel => {
 
             <div>
             <img
-src="http://localhost:3000/uploads/${hotel.image}"
+src="https://mombasa-hotel-backend.onrender.com/uploads/${hotel.image}"
 width="250">
 
                 <h2>
@@ -125,7 +125,7 @@ async function deleteHotel(id) {
         const response =
         await fetch(
 
-            "http://localhost:3000/delete-hotel/" + id,
+            "https://mombasa-hotel-backend.onrender.com/delete-hotel/" + id,
 
             {
                 method: "DELETE"

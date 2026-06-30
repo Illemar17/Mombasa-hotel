@@ -19,10 +19,10 @@ if(!clientEmail){
 
 Promise.all([
 
-    fetch("http://localhost:3000/bookings")
+    fetch("https://mombasa-hotel-backend.onrender.com/bookings")
     .then(response => response.json()),
 
-    fetch("http://localhost:3000/hotels")
+    fetch("https://mombasa-hotel-backend.onrender.com/hotels")
     .then(response => response.json())
 
 ])
@@ -67,7 +67,7 @@ Promise.all([
 <div>
 
     <img
-    src="http://localhost:3000/uploads/${hotel.image}"
+    src="https://mombasa-hotel-backend.onrender.com/uploads/${hotel.image}"
     width="250">
 
     <h2>
@@ -177,7 +177,7 @@ async function cancelBooking(id){
         const response =
         await fetch(
 
-            "http://localhost:3000/delete-booking/" + id,
+            "https://mombasa-hotel-backend.onrender.com/delete-booking/" + id,
 
             {
                 method: "DELETE"

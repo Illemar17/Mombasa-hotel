@@ -3,7 +3,7 @@ const hotelId =
         "editHotelId"
     );
 
-fetch("http://localhost:3000/hotels")
+fetch("https://mombasa-hotel-backend.onrender.com/hotels")
 
 .then(response => response.json())
 
@@ -36,7 +36,7 @@ if(hotel.images){
     ).innerHTML = images.map(image => `
 
         <img
-        src="http://localhost:3000/uploads/${image}"
+        src="https://mombasa-hotel-backend.onrender.com/uploads/${image}"
         width="100"
         style="margin:5px; border-radius:8px;">
 
@@ -122,7 +122,7 @@ for(
     const uploadResponse =
     await fetch(
 
-        "http://localhost:3000/upload-image",
+        "https://mombasa-hotel-backend.onrender.com/upload-image",
 
         {
             method: "POST",
@@ -155,7 +155,7 @@ if(uploadData.images &&
         const response =
         await fetch(
 
-            "http://localhost:3000/update-hotel/" + hotelId,
+            "https://mombasa-hotel-backend.onrender.com/update-hotel/" + hotelId,
 
             {
 

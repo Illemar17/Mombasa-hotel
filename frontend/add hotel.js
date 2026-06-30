@@ -47,7 +47,7 @@ for(
 
         const uploadResponse =
         await fetch(
-            "http://localhost:3000/upload-image",
+            "https://mombasa-hotel-backend.onrender.com/upload-image",
             {
                 method: "POST",
                 body: formData
@@ -120,7 +120,7 @@ localStorage.getItem(
 
         const hotelResponse =
         await fetch(
-            "http://localhost:3000/add-hotel",
+            "https://mombasa-hotel-backend.onrender.com/add-hotel",
             {
                 method: "POST",
 
