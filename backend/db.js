@@ -1,16 +1,17 @@
+
 const mysql = require("mysql2");
 
 const db = mysql.createConnection({
-  host: "hayabusa.proxy.rlwy.net",
-  user: "root",
-  password: "tQxMdeFdGmkUrcNmVQUMFXCekCtJuzUx",
-  database: "railway",
-  port: 51632
+  host: process.env.MYSQLHOST,
+  user: process.env.MYSQLUSER,
+  password: process.env.MYSQLPASSWORD,
+  database: process.env.MYSQLDATABASE,
+  port: Number(process.env.MYSQLPORT)
 });
 
 db.connect(err => {
   if (err) {
-    console.log(err);
+    console.error("MySQL connection failed:", err);
   } else {
     console.log("Connected to Railway MySQL");
   }
